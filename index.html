@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaidCare & Nanny Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background: #C4B5FD;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #1f2d3d;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 50px;
+}
+
+nav h2 {
+    color: #ff8da1;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff8da1;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url('https://images.unsplash.com/photo-1581579185169-34c7c4b8f1d9') center/cover;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    animation: fadeInDown 1.2s ease;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* KPI Styles */
+.kpi-grid, .upcoming-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.kpi-card, .upcoming-card {
+    background: white;
+    padding: 28px;
+    width: 320px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.kpi-card:hover, .upcoming-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 15px 25px rgba(255, 141, 161, 0.2);
+}
+
+.kpi-number {
+    font-size: 42px;
+    font-weight: bold;
+    color: #6b46c1;
+    margin: 12px 0;
+}
+
+.kpi-label {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Progress Bar */
+.progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff8da1, #6b46c1);
+    transition: width 2s ease-in-out;
+}
+
+/* Stars */
+.stars {
+    color: #facc15;
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+/* Contact Section */
+.contact {
+    background: #f8f1ff;
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.contact-item {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    min-width: 280px;
+}
+
+.contact-item h3 {
+    margin-bottom: 15px;
+    color: #6b46c1;
+}
+
+/* Sections */
+section {
+    padding: 80px 50px;
+    text-align: center;
+}
+
+/* Scroll Animation */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeInUp 0.9s ease forwards;
+}
+
+/* Cards Layout */
+.problem-box, .services, .gallery, .requirements, .nfr-grid, .kpi-grid, .upcoming-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.problem, .card, .req-card, .nfr-card {
+    background: white;
+    padding: 28px;
+    width: 340px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    text-align: left;
+}
+
+.problem:hover, .card:hover, .req-card:hover, .nfr-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 15px 25px rgba(255, 141, 161, 0.2);
+}
+
+/* Gallery */
+.gallery img {
+    width: 300px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 30px rgba(255, 141, 161, 0.3);
+}
+
+/* Form */
+form {
+    max-width: 420px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ffc1d4;
+    border-radius: 6px;
+    transition: border 0.3s;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    border-color: #ff8da1;
+    outline: none;
+}
+
+form button {
+    background: #ff8da1;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+}
+
+form button:hover {
+    background: #ff6b8a;
+    transform: scale(1.06);
+}
+
+/* Footer */
+footer {
+    background: #1f2d3d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <h2>MaidCare</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#problems">Problems</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#requirements">Features</a></li>
+        <li><a href="#non-functional">Quality Standards</a></li>
+        <li><a href="#kpi">Our Impact</a></li>
+        <li><a href="#upcoming">Upcoming</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#booking">Book</a></li>
+    </ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Safe, Reliable & Verified Maid Services</h1>
+</section>
+
+<!-- PROBLEMS SECTION -->
+<section class="problems hidden" id="problems">
+    <h2>Problems We Solve</h2>
+    <div class="problem-box">
+        <div class="problem"> <h3>❌ No Background Check</h3> <p>We ensure 100% verified maids with proper identity checks.</p> </div>
+        <div class="problem"> <h3>❌ Unreliable Service</h3> <p>No more sudden absenteeism. We provide backup support.</p> </div>
+        <div class="problem"> <h3>❌ No Fixed Pricing</h3> <p>Transparent pricing with standard service packages.</p> </div>
+        <div class="problem"> <h3>❌ Poor Communication</h3> <p>Easy booking and real-time communication support.</p> </div>
+        <div class="problem"> <h3>❌ Manual Follow-ups</h3> <p>Automated booking and service tracking system.</p> </div>
+    </div>
+</section>
+
+<section class="hidden" id="objectives">
+    <h2>Objectives</h2>
+    <div class="services">
+        <div class="card">
+            <h3>Primary Objectives</h3>
+            <p>Digitize the maid and nanny hiring process.</p>
+            <p>Provide verified and trustworthy service providers.</p>
+            <p>Enable flexible service plans (hourly/monthly/yearly).</p>
+            <p>Improve reliability and service transparency.</p>
+        </div>
+        <div class="card">
+            <h3>Secondary Objectives</h3>
+            <p>Support scalable expansion across cities.</p>
+            <p>Maintain service history and performance records.</p>
+            <p>Enable rating and feedback mechanisms.</p>
+        </div>
+    </div>
+</section>
+
+<section class="hidden" id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+        <div class="card"><h3>House Maid</h3><p>Verified maids for daily household work.</p></div>
+        <div class="card"><h3>Nanny Care</h3><p>Trained professionals for child care.</p></div>
+        <div class="card"><h3>Elder Care</h3><p>Compassionate care for elderly members.</p></div>
+    </div>
+</section>
+
+<!-- Functional Requirements -->
+<section class="hidden" id="requirements">
+    <h2>Functional Requirements</h2>
+    <div class="requirements">
+        <div class="req-card">
+            <h3>👨‍👩‍👧 User (Household) Features</h3>
+            <ul>
+                <li>✔ User registration & login</li>
+                <li>✔ Create household profile</li>
+                <li>✔ Browse available helpers</li>
+                <li>✔ Search & filter by service type</li>
+                <li>✔ Filter by experience level & availability</li>
+                <li>✔ Flexible service plans (hourly/monthly/yearly)</li>
+                <li>✔ View helper profiles, ratings & verification</li>
+                <li>✔ Book services and manage subscriptions</li>
+                <li>✔ Track service history and status</li>
+            </ul>
+        </div>
+
+        <div class="req-card">
+            <h3>🧑‍🍼 Maid / Nanny Features</h3>
+            <ul>
+                <li>✔ Helper registration & profile creation</li>
+                <li>✔ Upload identity & verification documents</li>
+                <li>✔ Manage availability and service plans</li>
+                <li>✔ Accept or reject service requests</li>
+                <li>✔ View assigned jobs and work history</li>
+                <li>✔ Track earnings (view-only in Phase 1)</li>
+            </ul>
+        </div>
+
+        <div class="req-card">
+            <h3>⚙️ Admin Features</h3>
+            <ul>
+                <li>✔ Verify and approve helper profiles</li>
+                <li>✔ Manage users and service categories</li>
+                <li>✔ Monitor bookings and cancellations</li>
+                <li>✔ Handle complaints and dispute resolution</li>
+                <li>✔ View platform analytics and reports</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Non-Functional Requirements -->
+<section class="hidden" id="non-functional">
+    <h2>Non-Functional Requirements</h2>
+    <div class="nfr-grid">
+        <div class="nfr-card">
+            <h3>⚡ Performance</h3>
+            <p><strong>Fast & Responsive</strong></p>
+            <p>Page load under 3 seconds for smooth user experience.</p>
+        </div>
+        <div class="nfr-card">
+            <h3>🔒 Security</h3>
+            <p><strong>Secure & Protected</strong></p>
+            <p>Secure authentication and encrypted personal data.</p>
+        </div>
+        <div class="nfr-card">
+            <h3>📱 Usability</h3>
+            <p><strong>User-Friendly</strong></p>
+            <p>Simple, intuitive, and fully mobile-friendly interface.</p>
+        </div>
+        <div class="nfr-card">
+            <h3>🚀 Scalability</h3>
+            <p><strong>Future Ready</strong></p>
+            <p>Supports multi-city and multi-service expansion.</p>
+        </div>
+    </div>
+</section>
+
+<!-- KPI Section -->
+<section class="hidden" id="kpi">
+    <h2>Our Impact in Numbers</h2>
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <h3>🏠 Registered Households</h3>
+            <div class="kpi-number" data-target="2450">0</div>
+            <p class="kpi-label">Happy Families</p>
+        </div>
+        <div class="kpi-card">
+            <h3>🧑‍🍼 Verified Helpers</h3>
+            <div class="kpi-number" data-target="850">0</div>
+            <p class="kpi-label">Background Checked</p>
+        </div>
+        <div class="kpi-card">
+            <h3>📈 Booking Success Rate</h3>
+            <div class="kpi-number" style="color:#10b981;">92%</div>
+            <div class="progress-bar"><div class="progress" style="width:85%"></div></div>
+            <p class="kpi-label">Successful Bookings</p>
+        </div>
+        <div class="kpi-card">
+            <h3>⭐ Reliability Score</h3>
+            <div class="stars">★★★★☆</div>
+            <div class="kpi-number" style="font-size:36px; margin:8px 0;">4.8</div>
+            <p class="kpi-label">Average Rating</p>
+        </div>
+        <div class="kpi-card">
+            <h3>😊 Customer Satisfaction</h3>
+            <div class="kpi-number" style="color:#10b981;">95%</div>
+            <p class="kpi-label">Very Satisfied Users</p>
+        </div>
+        <div class="kpi-card">
+            <h3>📊 Monthly Active Users</h3>
+            <div class="kpi-number" data-target="1200">0</div>
+            <p class="kpi-label">This Month</p>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Features -->
+<section class="hidden" id="upcoming">
+    <h2>Upcoming Features</h2>
+    <div class="upcoming-grid">
+        <div class="upcoming-card">
+            <h3>💳 Online Payments & Salary Management</h3>
+            <p>Secure digital payments and salary tracking for helpers.</p>
+        </div>
+        <div class="upcoming-card">
+            <h3>📱 Mobile Application</h3>
+            <p>Easy access to services through smartphones anytime, anywhere.</p>
+        </div>
+        <div class="upcoming-card">
+            <h3>📅 Attendance & Leave Tracking</h3>
+            <p>Monitor helper attendance, working hours, and leave records.</p>
+        </div>
+        <div class="upcoming-card">
+            <h3>🌐 Multi-language Support</h3>
+            <p>Support multiple languages for better accessibility.</p>
+        </div>
+        <div class="upcoming-card">
+            <h3>🚨 Emergency SOS Feature</h3>
+            <p>Quick emergency alerts for safety and immediate assistance.</p>
+        </div>
+    </div>
+</section>
+
+<section class="hidden" id="gallery">
+    <h2>Our Professional Care Services</h2>
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop" alt="Maid Service">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Nanny Care">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?q=80&w=1200&auto=format&fit=crop" alt="House Cleaning">
+    </div>
+</section>
+
+<section class="hidden" id="booking">
+    <h2>Book a Service</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required>
+        <select required>
+            <option value="">Select Service</option>
+            <option>House Maid</option>
+            <option>Nanny</option>
+            <option>Elder Care</option>
+        </select>
+        <input type="date" required>
+        <textarea placeholder="Address" rows="3"></textarea>
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+<!-- Contact Us Section -->
+<section class="contact hidden" id="contact">
+    <h2>Contact Us</h2>
+    <p style="font-size: 20px; margin: 20px 0;">We'd love to hear from you!</p>
+    
+    <div class="contact-info">
+        <div class="contact-item">
+            <h3>📧 Email</h3>
+            <p><a href="mailto:sshaiksaba38@gmail.com" style="color:#6b46c1; text-decoration:none;">
+                sshaiksaba38@gmail.com
+            </a></p>
+        </div>
+        <div class="contact-item">
+            <h3>📞 Phone</h3>
+            <p><a href="tel:+918121229136" style="color:#6b46c1; text-decoration:none;">
+                +91 81212 29136
+            </a></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 MaidCare. All rights reserved.</p>
+</footer>
+
+<script>
+// Form Submit
+function submitForm(e){
+    e.preventDefault();
+    alert("✅ Booking Successful! We will contact you soon.");
+}
+
+// Counter Animation
+function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const increment = target / 50;
+    let current = 0;
+
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            el.textContent = target.toLocaleString();
+            clearInterval(timer);
+        } else {
+            el.textContent = Math.floor(current).toLocaleString();
+        }
+    }, 30);
+}
+
+// Scroll Animation + Counter Trigger
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            
+            if (entry.target.id === 'kpi') {
+                document.querySelectorAll('.kpi-number[data-target]').forEach(counter => {
+                    animateCounter(counter);
+                });
+            }
+        }
+    });
+}, {
+    threshold: 0.2,
+    rootMargin: "0px 0px -50px 0px"
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
